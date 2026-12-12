@@ -1,0 +1,28 @@
+{
+  "manifest_version": 1,
+  "id": "babycry",
+  "name": "宝宝哭声识别",
+  "description": "检测宝宝是否在哭，并结合照护记录给出可能原因（饿了、拍嗝、肚子不舒服、需要安抚、困了）和建议。",
+  "version": "0.1.0",
+  "license": "MIT",
+  "capabilities": ["audio.cry.detect", "audio.cry.meaning"],
+  "permissions": ["microphone"],
+  "input": {
+    "audio": {"formats": ["wav"], "min_seconds": 0.5, "recommended_seconds": [3, 10], "max_bytes": 10485760},
+    "context": {
+      "minutes_since_feed": "number?",
+      "minutes_awake": "number?",
+      "minutes_since_diaper": "number?",
+      "age_weeks": "number?"
+    }
+  },
+  "output_schema_version": "1.0",
+  "entrypoints": {
+    "python": "babycry.plugin:handle",
+    "cli": {"command": ["{python}", "-m", "babycry", "analyze", "--json", "{audio_path}"],
+            "context_args": {"minutes_since_feed": "--feed-min", "minutes_awake": "--awake-min",
+                             "minutes_since_diaper": "--diaper-min", "age_weeks": "--age-weeks"}},
+    "http": {"start": ["{python}", "-m", "babycry", "serve", "--port", "{port}"],
+             "analyze": "POST /v1/analyze", "health": "GET /v1/health"}
+  }
+}

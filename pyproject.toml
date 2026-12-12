@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "babycry"
+version = "0.1.0"
+description = "宝宝哭声检测与含义提示（可作为 BabyLens 组件安装）"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+
+[project.optional-dependencies]
+formats = ["soundfile>=0.12"]
+dev = ["pytest>=7", "scikit-learn>=1.3"]
+
+[project.scripts]
+babycry = "babycry.cli:main"
+
+[tool.setuptools]
+packages = ["babycry"]
+
+[tool.setuptools.package-data]
+babycry = ["babylens-plugin.json", "models/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["dataset: 需要下载公开数据集（scripts/download_data.sh），缺失时自动跳过"]

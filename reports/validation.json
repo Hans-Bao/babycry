@@ -1,0 +1,146 @@
+{
+ "detector": {
+  "esc50_n": 530,
+  "esc50_cry_n": 40,
+  "auc": 0.98,
+  "recall": 0.925,
+  "false_positive_rate": 0.07959183673469387,
+  "precision": 0.4868421052631579,
+  "top_false_positive_categories": [
+   [
+    "cow",
+    6
+   ],
+   [
+    "cat",
+    6
+   ],
+   [
+    "chirping_birds",
+    3
+   ],
+   [
+    "pouring_water",
+    3
+   ],
+   [
+    "hen",
+    3
+   ],
+   [
+    "door_wood_creaks",
+    2
+   ],
+   [
+    "sneezing",
+    2
+   ],
+   [
+    "car_horn",
+    2
+   ]
+  ],
+  "donateacry_heldout_recall_by_fold": [
+   0.9782608695652174,
+   0.9239130434782609,
+   0.9560439560439561,
+   0.967032967032967,
+   0.945054945054945
+  ],
+  "rule_only_auc": 0.9309183673469388
+ },
+ "meaning": {
+  "n": 457,
+  "n_groups": 221,
+  "class_counts": {
+   "belly_pain": 16,
+   "burping": 8,
+   "discomfort": 27,
+   "hungry": 382,
+   "tired": 24
+  },
+  "class_groups": {
+   "belly_pain": 7,
+   "burping": 7,
+   "discomfort": 16,
+   "hungry": 205,
+   "tired": 16
+  },
+  "chance_balanced_accuracy": 0.2,
+  "majority_baseline": {
+   "accuracy": 0.8358862144420132,
+   "balanced_accuracy": 0.2
+  },
+  "grouped_cv": {
+   "balanced_accuracy": 0.25226779135156097,
+   "macro_f1": 0.1593265553926522,
+   "accuracy": 0.29956236323851204,
+   "balanced_accuracy_min": 0.20507804925344192,
+   "balanced_accuracy_max": 0.2801992437463642,
+   "per_class_recall": {
+    "belly_pain": 0.0625,
+    "burping": 0.4125,
+    "discomfort": 0.20370370370370366,
+    "hungry": 0.3159685863874346,
+    "tired": 0.26666666666666666
+   },
+   "confusion_seed0": [
+    [
+     1,
+     0,
+     5,
+     2,
+     8
+    ],
+    [
+     0,
+     2,
+     3,
+     3,
+     0
+    ],
+    [
+     8,
+     2,
+     5,
+     8,
+     4
+    ],
+    [
+     70,
+     59,
+     73,
+     122,
+     58
+    ],
+    [
+     11,
+     0,
+     4,
+     4,
+     5
+    ]
+   ],
+   "classes": [
+    "belly_pain",
+    "burping",
+    "discomfort",
+    "hungry",
+    "tired"
+   ]
+  },
+  "random_split_balanced_accuracy": 0.3281050029086679,
+  "permutation_null": {
+   "mean": 0.1988442416688463,
+   "p95": 0.298555270942727,
+   "n": 100
+  },
+  "p_value": 0.16831683168316833,
+  "hungry_vs_rest_auc_mean": 0.5434240837696335,
+  "hungry_vs_rest_auc_range": [
+   0.5150785340314136,
+   0.5867364746945898
+  ],
+  "validated": false
+ }
+}
