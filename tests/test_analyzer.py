@@ -17,7 +17,7 @@ def analyzer():
 def test_bundled_models_load(analyzer):
     assert analyzer.detector_model is not None
     assert analyzer.meaning_model is not None
-    assert set(analyzer.meaning_model.classes) == set(LABELS)
+    assert set(analyzer.meaning_model.classes) <= set(LABELS)
 
 
 @pytest.mark.parametrize("seed", [0, 1, 2])
@@ -47,7 +47,7 @@ def test_too_short(analyzer):
 
 
 def test_probabilities_sum_to_one(analyzer):
-    r = analyzer.analyze(synthetic_cry(), sample_rate=SR, top_k=5)
+    r = analyzer.analyze(synthetic_cry(), sample_rate=SR, top_k=len(LABELS))
     assert abs(sum(p["probability"] for p in r["predictions"]) - 1) < 0.01
     assert {p["label"] for p in r["predictions"]} == set(LABELS)
 
@@ -67,6 +67,7 @@ def test_unvalidated_acoustic_model_reports_low_confidence(analyzer):
     ({"minutes_since_feed": 200}, "hungry"),
     ({"minutes_since_feed": 10}, "burping"),
     ({"minutes_awake": 150, "age_weeks": 6}, "tired"),
+    ({"minutes_since_diaper": 180}, "diaper"),
 ])
 def test_context_drives_ranking(analyzer, ctx, expected):
     for seed in range(3):

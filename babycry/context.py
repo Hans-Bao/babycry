@@ -68,7 +68,10 @@ def context_weights(ctx: CareContext) -> tuple[dict[str, float], list[str]]:
         elif a <= 15:
             w["tired"] *= 0.5
     d = ctx.minutes_since_diaper
-    if d is not None and d >= 120:
-        w["discomfort"] *= 2.0
-        reasons.append(f"{d:.0f} 分钟未换尿布，检查一下尿布")
+    if d is not None:
+        if d >= 120:
+            w["diaper"] *= 2.5
+            reasons.append(f"{d:.0f} 分钟未换尿布，可能需要换尿布")
+        elif d <= 20:
+            w["diaper"] *= 0.4
     return w, reasons

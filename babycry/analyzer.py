@@ -75,6 +75,12 @@ class Analyzer:
         if self.meaning_model is not None:
             v = np.array([[feats[k] for k in self.meaning_model.feature_names]])
             acoustic = dict(zip(self.meaning_model.classes, self.meaning_model.predict_proba(v)[0]))
+            # 声学模型没学过的类别（如 diaper，公开数据中没有）给均匀份额后重新归一化
+            missing = [k for k in LABELS if k not in acoustic]
+            if missing:
+                acoustic = {k: acoustic.get(k, 1.0 / len(LABELS)) for k in LABELS}
+                tot = sum(acoustic.values())
+                acoustic = {k: v / tot for k, v in acoustic.items()}
         else:
             acoustic = {k: 1.0 / len(LABELS) for k in LABELS}
         weights, reasons = context_weights(ctx)

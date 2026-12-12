@@ -122,4 +122,5 @@ def fit_detector(X, y_bin, C=0.1, meta=None) -> LinearModel:
     return m
 
 
-assert set(LABELS) == {"hungry", "burping", "belly_pain", "discomfort", "tired"}
+# 公开数据（Donate-a-Cry）只覆盖其中 5 类；diaper 由照护上下文给出
+assert {"hungry", "burping", "belly_pain", "discomfort", "tired"} <= set(LABELS)

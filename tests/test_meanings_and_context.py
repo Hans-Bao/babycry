@@ -9,7 +9,7 @@ from babycry.meanings import CODE_TO_LABEL, DISCLAIMER, LABELS, MEANINGS, descri
 def test_required_meanings_covered():
     # 需求中的：饿了、需要安抚、身体不舒服、胀气需要拍嗝
     titles = " ".join(m["title"] + m["group"] for m in MEANINGS.values())
-    for kw in ("饿", "安抚", "不舒服", "拍嗝", "胀气", "困"):
+    for kw in ("饿", "安抚", "不舒服", "拍嗝", "胀气", "困", "尿布"):
         assert kw in titles, kw
 
 
@@ -22,6 +22,14 @@ def test_each_meaning_has_actionable_advice(label):
 def test_belly_pain_advice_mentions_seeing_doctor():
     assert any("就医" in a for a in MEANINGS["belly_pain"]["advice"])
     assert "就医" in DISCLAIMER
+
+
+def test_label_vocabulary_matches_babylens_feedback():
+    """与 BabyLens quicklog 的反馈词表保持一致。"""
+    from babycry.meanings import FEEDBACK_LABELS, FEEDBACK_ONLY_LABELS
+    assert set(FEEDBACK_LABELS) == {"hungry", "burping", "belly_pain", "discomfort", "tired",
+                                    "diaper", "other", "not_crying"}
+    assert not set(FEEDBACK_ONLY_LABELS) & set(LABELS)
 
 
 def test_unknown_label_raises():
@@ -58,7 +66,7 @@ def test_context_rules():
     assert _top({"minutes_since_feed": 180}) == "hungry"
     assert _top({"minutes_since_feed": 15}) == "burping"
     assert _top({"minutes_awake": 120, "age_weeks": 4}) == "tired"
-    assert _top({"minutes_since_diaper": 180}) == "discomfort"
+    assert _top({"minutes_since_diaper": 180}) == "diaper"
 
 
 def test_empty_context_is_neutral():

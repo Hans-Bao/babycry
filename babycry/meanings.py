@@ -28,8 +28,14 @@ MEANINGS: dict[str, dict] = {
     "discomfort": {
         "title": "不舒服，需要安抚",
         "group": "需要安抚",
-        "description": "烦躁、哼唧式哭闹，可能是尿布湿了、太冷/太热或姿势不舒服。",
-        "advice": ["检查尿布", "摸后颈判断冷热，调整衣物", "调整抱姿或换个环境", "抱起来轻摇、轻声安抚"],
+        "description": "烦躁、哼唧式哭闹，可能是太冷/太热、衣物或姿势不舒服。",
+        "advice": ["摸后颈判断冷热，调整衣物", "调整抱姿或换个环境", "抱起来轻摇、轻声安抚"],
+    },
+    "diaper": {
+        "title": "尿布湿了/脏了，需要换尿布",
+        "group": "生理需求",
+        "description": "排尿或排便后的不适哭闹，常在睡醒、喂奶后出现，换完尿布后通常能很快平静。",
+        "advice": ["检查并更换尿布", "清洁后让小屁屁晾干，必要时涂护臀膏", "如出现红屁股持续不退或破皮，咨询医生"],
     },
     "tired": {
         "title": "困了，需要哄睡",
@@ -40,6 +46,11 @@ MEANINGS: dict[str, dict] = {
 }
 
 LABELS = list(MEANINGS)
+
+# 只出现在家长反馈里、不会作为"原因"预测的标签（与 BabyLens quicklog 词表一致）：
+# other = 其他原因；not_crying = 其实没在哭（检测误报，可用于改进检测模型）
+FEEDBACK_ONLY_LABELS = ["other", "not_crying"]
+FEEDBACK_LABELS = LABELS + FEEDBACK_ONLY_LABELS
 
 # 数据集文件名中的缩写
 CODE_TO_LABEL = {"hu": "hungry", "bu": "burping", "bp": "belly_pain", "dc": "discomfort", "ti": "tired",
